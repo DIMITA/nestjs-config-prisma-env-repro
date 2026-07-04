@@ -1,0 +1,19 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum AmLogLevel {
+  INFO
+  WARN
+  DEBUG
+}
+
+model Dummy {
+  id    Int        @id @default(autoincrement())
+  level AmLogLevel @default(INFO)
+}
